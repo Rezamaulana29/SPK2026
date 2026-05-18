@@ -1,0 +1,371 @@
+/* ===================================================
+   CUSTOM CSS - SPK PEMILIHAN SMARTPHONE
+   Professional • Clean • Minimalist • Dark Mode Ready
+=================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+/* ===============================
+   ROOT COLOR (LIGHT MODE - DEFAULT)
+================================= */
+
+:root {
+    --primary: #34495e;
+    --primary-dark: #2c3e50;
+    --background: #f4f6f8;
+    --white: #ffffff;
+    --text: #4b5563;
+    --title: #1f2937;
+    --border: #e5e7eb;
+    --shadow: rgba(0, 0, 0, 0.05);
+    /* Tambahan Variabel untuk Komponen */
+    --nav-bg: #ffffff;
+    --table-header: #f3f4f6;
+    --table-hover: #fafafa;
+    --modal-footer: #fafafa;
+}
+
+
+/* ===============================
+   ROOT COLOR (DARK MODE)
+================================= */
+
+body.dark-mode {
+    --primary: #90caf9;
+    /* Biru terang agar kontras di latar gelap */
+    --primary-dark: #64b5f6;
+    --background: #121212;
+    --white: #1e1e1e;
+    /* Warna surface/card di dark mode */
+    --text: #e0e0e0;
+    --title: #ffffff;
+    --border: #333333;
+    --shadow: rgba(0, 0, 0, 0.4);
+    --nav-bg: #1e1e1e;
+    --table-header: #2c2c2c;
+    --table-hover: #2a2a2a;
+    --modal-footer: #121212;
+}
+
+
+/* ===============================
+   GLOBAL
+================================= */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    margin: 0;
+    padding: 0;
+    line-height: 1.7;
+    /* Efek transisi saat ganti tema */
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+
+/* ===============================
+   NAVBAR
+================================= */
+
+nav {
+    background: var(--nav-bg);
+    box-shadow: 0 2px 12px var(--shadow);
+    padding: 0 20px;
+    transition: background-color 0.3s ease;
+}
+
+nav ul li a {
+    color: var(--title);
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.25s ease;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+    color: var(--primary);
+    background: transparent;
+}
+
+nav ul li a i {
+    color: var(--title);
+    transition: color 0.3s ease;
+}
+
+nav ul li a:hover i {
+    color: var(--primary);
+}
+
+
+/* ===============================
+   HERO / JUMBOTRON
+================================= */
+
+.parallax-container {
+    height: 500px;
+    position: relative;
+}
+
+.parallax-container::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    /* Dipergelap sedikit agar teks lebih terbaca */
+    z-index: 1;
+}
+
+.parallax-container .container {
+    position: relative;
+    z-index: 2;
+}
+
+#index-banner h1,
+#index-banner h4 {
+    margin-top: 100px;
+    font-size: 40px;
+    font-weight: 600;
+    color: white;
+    line-height: 1.5;
+    letter-spacing: 0.5px;
+}
+
+#index-banner h5 {
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 300;
+    letter-spacing: 1px;
+}
+
+
+/* ===============================
+   SECTION & CARD
+================================= */
+
+.container {
+    margin-top: 35px;
+}
+
+.section-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 4px 20px var(--shadow);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card {
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--white);
+    box-shadow: 0 4px 16px var(--shadow);
+    transition: 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px var(--shadow);
+}
+
+.card-content {
+    padding: 24px;
+}
+
+
+/* ===============================
+   TYPOGRAPHY
+================================= */
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+    color: var(--title);
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+p {
+    color: var(--text);
+    font-size: 14px;
+    transition: color 0.3s ease;
+}
+
+
+/* ===============================
+   TABLE
+================================= */
+
+table {
+    background: var(--white);
+    border-radius: 10px;
+    overflow: hidden;
+    color: var(--text);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+table thead {
+    background: var(--table-header);
+    transition: background-color 0.3s ease;
+}
+
+table th {
+    color: var(--title);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 15px;
+}
+
+table td {
+    padding: 14px;
+    font-size: 14px;
+    border-bottom: 1px solid var(--border);
+}
+
+table tbody tr:hover {
+    background: var(--table-hover);
+}
+
+
+/* ===============================
+   BUTTON
+================================= */
+
+.btn,
+.btn-large {
+    background: var(--primary);
+    border-radius: 8px;
+    box-shadow: 0 4px 6px var(--shadow);
+    text-transform: none;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    color: #fff !important;
+    /* Paksa warna putih meskipun mode gelap */
+    transition: 0.25s ease;
+}
+
+.btn:hover,
+.btn-large:hover {
+    background: var(--primary-dark);
+    box-shadow: 0 6px 12px var(--shadow);
+}
+
+body.dark-mode .btn,
+body.dark-mode .btn-large {
+    color: #121212 !important;
+    /* Teks tombol jadi gelap jika tombol berwarna terang */
+    font-weight: 600;
+}
+
+body.dark-mode .btn:hover,
+body.dark-mode .btn-large:hover {
+    color: #fff !important;
+}
+
+
+/* ===============================
+   FORM INPUT
+================================= */
+
+input,
+select,
+textarea {
+    border: 1px solid var(--border) !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+    background: var(--white) !important;
+    color: var(--text) !important;
+    transition: all 0.3s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 2px rgba(52, 73, 94, 0.2) !important;
+    /* Efek glow */
+}
+
+body.dark-mode input:focus {
+    box-shadow: 0 0 0 2px rgba(144, 202, 249, 0.3) !important;
+}
+
+
+/* ===============================
+   MODAL
+================================= */
+
+.modal {
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--white);
+}
+
+.modal-content {
+    padding: 30px;
+}
+
+.modal-content h4 {
+    color: var(--primary);
+}
+
+.modal-footer {
+    background: var(--modal-footer);
+    transition: background-color 0.3s ease;
+}
+
+.modal-footer a {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+
+/* ===============================
+   FOOTER
+================================= */
+
+.footer-copyright {
+    background: var(--white);
+    border-top: 1px solid var(--border);
+    margin-top: 50px;
+    padding: 18px;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.footer-copyright p {
+    margin: 0;
+    color: var(--text);
+    font-size: 13px;
+}
+
+
+/* ===============================
+   RESPONSIVE
+================================= */
+
+@media screen and (max-width: 768px) {
+    #index-banner h1,
+    #index-banner h4 {
+        font-size: 28px;
+        margin-top: 80px;
+    }
+    #index-banner h5 {
+        font-size: 16px;
+    }
+    .section-card {
+        padding: 20px;
+    }
+    table th,
+    table td {
+        font-size: 12px;
+        padding: 10px;
+    }
+    nav ul {
+        margin-left: 0 !important;
+    }
+}
